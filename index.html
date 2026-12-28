@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PreMo · Decoding Motion Trajectory from Frozen Vision Language Models for Robot Manipulation</title>
+<meta name="description" content="PreMo reads an arm trajectory from a frozen vision-language model in one pass and refines it using a 3D point cloud. Watch five real-robot and six RoboLab demonstrations from UIUC.">
+<link rel="stylesheet" href="style.css">
+<body>
+<main>
+<header>
+<h1><span>Pre<span>Mo</span></span>Decoding Motion Trajectory from Frozen<br> Vision Language Models for Robot Manipulation</h1>
+<div class="authors"><a href="https://wyzhgxy.github.io/">Yizhuo Wu</a><a href="https://bingxuanli.com/">Bingxuan Li</a><a href="https://huan-zhang.com/">Huan Zhang</a></div>
+<div class="uni"><img src="assets/illinois.svg" width="15" alt=""> University of Illinois Urbana-Champaign</div>
+<nav><a href="assets/PreMo.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5z M14 2v6h5 M8 12h8 M8 16h6"/></svg>Paper</a><a class="code" href="https://premo-motion.github.io/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Code <span>Coming soon</span></a></nav>
+</header>
+<div id="demos">
+<div class="bar"><h2>Zero-shot real-world manipulation</h2><div>10× speed <button id="toggle">Pause all</button></div></div>
+<div class="clips">
+<button class="clip" aria-label="Watch Block stacking" data-title="Stack the yellow block on the blue block"><video muted playsinline loop preload="metadata" poster="assets/61.jpg" src="assets/61.mp4"></video><span>Block stacking<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span></button>
+<button class="clip" aria-label="Watch Bowl nesting" data-title="Nest one bowl inside the other"><video muted playsinline loop preload="metadata" poster="assets/63.jpg" src="assets/63.mp4"></video><span>Bowl nesting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span></button>
+<button class="clip" aria-label="Watch Food sorting" data-title="Put all the food on the plate"><video muted playsinline loop preload="metadata" poster="assets/53.jpg" src="assets/53.mp4"></video><span>Food sorting<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span></button>
+<button class="clip" aria-label="Watch Block in bowl" data-title="Put the blue block in the pink bowl"><video muted playsinline loop preload="metadata" poster="assets/57.jpg" src="assets/57.mp4"></video><span>Block in bowl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span></button>
+<button class="clip" aria-label="Watch Moving bowl" data-title="Put the blue block in the bowl as the bowl changes position"><video muted playsinline loop preload="metadata" poster="assets/66.jpg" src="assets/66.mp4"></video><span>Moving bowl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span></button>
+</div></div>
+<div id="robolab">
+<div class="bar"><h2>Zero-shot transfer to RoboLab</h2><div>4× speed <button id="sim-toggle">Pause all</button></div></div>
+<div class="clips">
+<button class="clip" aria-label="Watch Onion in bowl" data-title="Place the onion in the wooden bowl"><video muted playsinline loop preload="metadata" poster="assets/FruitsOnionTask.jpg" src="assets/FruitsOnionTask.mp4"></video><span>Onion in bowl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span></button>
+<button class="clip" aria-label="Watch Banana on plate" data-title="Lay the banana flat on the white plate"><video muted playsinline loop preload="metadata" poster="assets/BananaOnPlateTask.jpg" src="assets/BananaOnPlateTask.mp4"></video><span>Banana on plate<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span></button>
+<button class="clip" aria-label="Watch Cube in bowl" data-title="Place the Rubik’s cube in the bowl"><video muted playsinline loop preload="metadata" poster="assets/RubiksCubeTask.jpg" src="assets/RubiksCubeTask.mp4"></video><span>Cube in bowl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span></button>
+<button class="clip" aria-label="Watch Banana in bowl" data-title="Put the banana in the red bowl"><video muted playsinline loop preload="metadata" poster="assets/BananaInBowlTask.jpg" src="assets/BananaInBowlTask.mp4"></video><span>Banana in bowl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span></button>
+<button class="clip" aria-label="Watch Yogurt in bowl" data-title="Place the red yogurt container in the red bowl"><video muted playsinline loop preload="metadata" poster="assets/YogurtInBowlTask.jpg" src="assets/YogurtInBowlTask.mp4"></video><span>Yogurt in bowl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span></button>
+<button class="clip" aria-label="Watch Bottle stacking" data-title="Stack the mustard bottle on the raisin box"><video muted playsinline loop preload="metadata" poster="assets/MustardStack.jpg" src="assets/MustardStack.mp4"></video><span>Bottle stacking<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></svg></span></button>
+</div></div>
+<dialog aria-labelledby="task"><div class="bar"><strong id="task"></strong><button id="close" aria-label="Close video">×</button></div><video muted playsinline controls loop></video><small>10× speed · xArm6</small></dialog>
+<section id="method"><h2>Can we read a motion before the model writes a command?</h2>
+<p>When a robot stacks two blocks, it needs both a path across the table and a precise final alignment. We find that a frozen vision-language model already encodes much of the path before it generates any text. The small adjustments near the target are harder to recover.</p>
+<a href="assets/method_real.png"><img class="diagram" src="assets/method_real.png" alt="Frozen VLM hidden states feed a readout. A refinement policy adds local edits to the coarse spline using a point cloud."></a>
+<p>PreMo reads a coarse B-spline from the model in one forward pass. The robot can execute that trajectory immediately. To refine it, a lightweight policy uses a local point cloud to append edits to the same token sequence.</p>
+<details><summary>How much motion can we recover at each scale?</summary><p>On LIBERO, a probe at layer 35 recovers 72% of the path error at the coarsest level. Recovery falls to 54% and 33% at the next two levels and nearly zero for local edits. We see the same trend on unseen RoboLab scenes.</p><a href="assets/recovery_row.png"><img class="diagram" src="assets/recovery_row.png" alt="Layer 35 and layer 0 error recovery across scales on LIBERO and RoboLab"></a></details></section>
+<section id="results"><h2>From simulation to the xArm6</h2>
+<p>We deployed PreMo trained on LIBERO without any real-robot training data. With objects placed randomly, PreMo completed 28 of 30 trials across four tasks, including 14 of 15 stacking and nesting trials.</p>
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th>Block in bowl</th><th>Nesting</th><th>Stacking</th><th>Food on plate</th><th>Total</th><th>Time to success</th></tr></thead>
+<tbody><tr><th>CaPtain</th><td>10/10</td><td>2/5</td><td>6/10</td><td>4/5</td><td>22/30</td><td>332 s</td></tr>
+<tr><th>MotorMind</th><td>10/10</td><td>4/5</td><td>7/10</td><td>3/5</td><td>24/30</td><td>280 s</td></tr>
+<tr><th>PreMo</th><td>10/10</td><td>5/5</td><td>9/10</td><td>4/5</td><td>28/30</td><td>233 s</td></tr></tbody></table></div>
+<p>In successful trials, an action decision took 0.54 seconds on average with PreMo and 2.18 seconds with MotorMind. Time to success measures the full duration of a successful episode, including robot movement.</p>
+</section></main>
+<footer>PreMo &nbsp; / &nbsp; UIUC <a href="#">Back to top ↑</a></footer>
+<script src="demos.js"></script>
+</body></html>

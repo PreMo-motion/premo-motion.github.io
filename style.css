@@ -1,0 +1,89 @@
+*{box-sizing:border-box}
+:root{--red:#922f26;--line:#e6e1de}
+body{margin:auto;color:#222124;font:16px/1.5 Arial,sans-serif}
+header{text-align:center;padding:44px 14px 54px}
+h1,h2{margin:0;letter-spacing:-.035em;text-wrap:balance;line-height:1.16}
+h1{font-size:clamp(26px,3.15vw,46px);font-weight:600}
+h1>span{display:block;font:700 clamp(62px,7.2vw,102px)/1 Georgia,serif;letter-spacing:-.05em;margin-bottom:17px}
+h1 span span,.authors a,summary{color:var(--red)}
+a{text-decoration:none;color:inherit}
+a:hover{text-decoration:underline}
+.authors,.uni,nav,nav a,.bar,.bar>div,.clip span,footer{display:flex;align-items:center;justify-content:center;gap:10px}
+.authors{margin-top:25px;gap:28px;font-size:20px;flex-wrap:wrap}
+.uni{margin-top:7px}
+nav{margin-top:23px}
+nav a{border-radius:30px;border:1px solid #dcd6d3;font-size:15px;padding:8px 21px;font-weight:600}
+nav a:first-child,nav a:hover{background:#272426;color:white;border-color:#272426;text-decoration:none}
+nav a:hover{background:var(--red);border-color:var(--red)}
+svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#demos{width:min(94%,1460px);margin:0 auto 56px}
+.bar,.clip span,footer{justify-content:space-between}
+.bar{margin-bottom:14px}
+.bar h2{font-size:23px}
+.bar>div,small{font-size:14px;color:#565155}
+button{padding:0;background:none;border:none;color:inherit;font:inherit;cursor:pointer}
+#toggle{border-left:1px solid #ccc;padding-left:12px;min-width:74px;color:var(--red);font-weight:600}
+.clips{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.clip{min-width:0;font-weight:600}
+video{display:block;width:100%;background:#eee;border-radius:10px;aspect-ratio:16/9}
+.clip video{aspect-ratio:1.27;object-fit:cover;pointer-events:none}
+.clip:hover{color:var(--red)}
+.clip span{margin:9px 2px 0}
+.clip svg{color:var(--red)}
+dialog{padding:16px 20px;border:0;border-radius:14px;width:min(940px,96vw);color:inherit}
+dialog video{max-height:72vh;background:black}
+dialog::backdrop{background:#101015c9}
+#close{font-size:30px;line-height:1;width:34px}
+small{display:block;margin-top:8px}
+section,footer{width:min(90%,1000px);margin:auto;border-top:1px solid var(--line);padding:50px 0}
+h2{font-size:clamp(27px,3vw,36px)}
+p{font-size:18px;line-height:1.7;color:#383638}
+.diagram{display:block;width:100%;margin:32px 0;cursor:zoom-in}
+details{margin-top:26px}
+summary{cursor:pointer;font-weight:600}
+.scroll{overflow:auto;margin:28px 0}
+table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap}
+td,th{padding:13px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+tbody tr:last-child{background:#f9efec;color:var(--red);font-weight:bold}
+footer{padding:24px 0}
+@media(max-width:960px){
+.clips{grid-template-columns:repeat(6,1fr)}
+.clip{grid-column:span 2}
+.clip:nth-child(n+4){grid-column:span 3}
+.clip:nth-child(n+4) video{aspect-ratio:1.96}
+}
+@media(max-width:620px){
+header{padding:30px 15px 38px}
+h1 br{display:none}
+.authors{gap:12px;font-size:16px;margin-top:20px}
+.uni{font-size:14px;gap:6px}
+nav a{font-size:14px;padding:8px 16px}
+#demos{width:92%;margin-bottom:36px}
+#demos .bar{align-items:start;flex-direction:column;gap:6px}
+.bar h2{font-size:clamp(16px,4.6vw,21px);text-wrap:normal}
+.clips{grid-template-columns:repeat(2,1fr);gap:15px 10px}
+.clip,.clip:nth-child(n+4){grid-column:span 1;font-size:14px}
+.clip:first-child{grid-column:span 2}
+.clip:first-child video{aspect-ratio:16/9}
+.clip:nth-child(n+4) video{aspect-ratio:1.27}
+.clip span{margin-top:5px}
+section{padding:32px 0}
+p{font-size:16px}
+}
+
+.code{background:#f7f5f3;gap:8px}
+.code span{font-weight:400;font-size:.9em;color:var(--red)}
+@media(max-width:360px){nav a{padding:8px 10px;gap:5px}}
+
+.code:hover span{color:inherit}
+#robolab{width:min(94%,1460px);margin:0 auto 56px}
+#robolab .clips{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
+#robolab .clip{grid-column:auto}
+#robolab video{aspect-ratio:864/480}
+#sim-toggle{border-left:1px solid #ccc;padding-left:12px;min-width:74px;color:var(--red);font-weight:600}
+@media(max-width:760px){
+ #robolab .clips{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+ #robolab{width:92%;margin-bottom:36px}
+ #robolab .bar{align-items:start;flex-direction:column;gap:6px}
+}
