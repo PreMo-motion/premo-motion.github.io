@@ -64,12 +64,13 @@ p{font-size:16px}
 
 .code:hover span{color:inherit}
 #robolab{width:100%;margin:25px auto}
-#robolab .clips{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:24px}
+#robolab .clips{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
 #robolab .clip{grid-column:auto}
 #robolab video{aspect-ratio:864/480}
 #sim-toggle{border-left:1px solid #ccc;padding-left:12px;min-width:74px;color:var(--red);font-weight:600}
 @media(max-width:760px){
- #robolab .clips{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+ #robolab .clips{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px;align-items:start}
+ #robolab .clip span{font-size:clamp(11px,3.4vw,15px);gap:3px}
  #robolab{margin-bottom:25px}
  #robolab .bar{align-items:start;flex-direction:column;gap:6px}
 }
